@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup 5 - Split Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFFFFF;
+    --rail:#F7F8FA;
+    --line:#E5E7EB;
+    --line-2:#EFF1F4;
+    --ink:#111827;
+    --ink-2:#4B5563;
+    --ink-3:#9AA1AC;
+    --accent:#1D4ED8;
+    --accent-wash:#EAF0FE;
+    --rail-w:21rem;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Inter",system-ui,sans-serif;font-size:15px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .app{display:grid;grid-template-columns:var(--rail-w) minmax(0,1fr);min-height:100vh}
+
+  /* rail */
+  .rail{
+    background:var(--rail);border-right:1px solid var(--line);
+    position:sticky;top:0;height:100vh;display:flex;flex-direction:column;
+  }
+  .rail-head{padding:1.6rem 1.35rem 1rem}
+  .series{font-size:.625rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 .5rem}
+  .rail-head h1{font-size:1.0625rem;margin:0 0 .3rem;letter-spacing:-.01em;font-weight:600}
+  .rail-head p{margin:0;font-size:.8125rem;color:var(--ink-2)}
+  .searchwrap{padding:.25rem 1.35rem 1rem}
+  .field{display:flex;align-items:center;gap:.55rem;background:#fff;border:1px solid var(--line);border-radius:7px;padding:.45rem .65rem}
+  .field:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-wash)}
+  #q{flex:1;border:0;outline:none;font:inherit;font-size:.875rem;background:transparent}
+  .tally{padding:0 1.35rem .6rem;font-size:.6875rem;color:var(--ink-3);letter-spacing:.04em;text-transform:uppercase}
+  .index{overflow-y:auto;flex:1;padding-bottom:1rem}
+  .item{
+    display:block;width:100%;text-align:left;background:none;border:0;font:inherit;color:inherit;
+    padding:.7rem 1.35rem;cursor:pointer;border-left:3px solid transparent;
+  }
+  .item:hover{background:#EEF1F5}
+  .item:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  .item[aria-current="true"]{background:#fff;border-left-color:var(--accent)}
+  .item .d{font-size:.6875rem;color:var(--ink-3);font-variant-numeric:tabular-nums}
+  .item .n{display:block;font-weight:500;font-size:.875rem;margin:.1rem 0 .15rem;letter-spacing:-.005em}
+  .item .i{display:block;font-size:.75rem;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rail-foot{border-top:1px solid var(--line);padding:.9rem 1.35rem;font-size:.75rem;display:flex;gap:1rem}
+  .rail-foot a{color:var(--ink-2);text-decoration:none}
+  .rail-foot a:hover{color:var(--accent)}
+
+  /* reader */
+  .reader{padding:3.25rem 3.5rem 6rem;max-width:52rem}
+  .r-date{font-size:.75rem;color:var(--ink-3);letter-spacing:.08em;font-variant-numeric:tabular-nums}
+  .reader h2{font-size:2rem;line-height:1.15;letter-spacing:-.025em;margin:.45rem 0 .5rem;font-weight:600}
+  .r-ind{margin:0 0 1.5rem;color:var(--ink-2);font-size:.9375rem}
+  .metric{
+    border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;
+    padding:.9rem 1.1rem;background:#FBFCFE;margin:0 0 2rem;
+  }
+  .metric .lbl{font-size:.625rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:.25rem}
+  .metric span.v{font-size:.9375rem;color:var(--ink)}
+  .r-card{width:100%;border:1px solid var(--line);border-radius:8px;display:block;margin:0 0 2.25rem}
+  .prose{font-family:"Source Serif 4",Georgia,serif;font-size:1.0625rem;line-height:1.7;color:#1F2430}
+  .prose p{margin:0 0 1.1em;white-space:pre-wrap}
+  .sect{
+    font-size:.625rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);
+    margin:2.5rem 0 .85rem;padding-bottom:.5rem;border-bottom:1px solid var(--line-2);font-weight:600;
+  }
+  .comment{background:var(--rail);border-radius:8px;padding:1.2rem 1.35rem;font-size:.9375rem;color:var(--ink-2)}
+  .comment p{margin:0 0 .8em;white-space:pre-wrap}
+  .comment p:last-child{margin-bottom:0}
+  .srcbox a{color:var(--accent);font-size:.875rem;word-break:break-all;display:inline-block;margin-bottom:.35rem}
+  .tags{font-size:.75rem;color:var(--ink-3);line-height:2;margin-top:1.5rem}
+  .cta{
+    margin-top:2.5rem;border-top:1px solid var(--line);padding-top:1.5rem;
+    display:flex;gap:.75rem;flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:.4rem;text-decoration:none;font-size:.8125rem;font-weight:500;
+    border:1px solid var(--line);border-radius:7px;padding:.5rem .9rem;color:var(--ink);
+  }
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn:hover{border-color:var(--accent);color:var(--accent)}
+  .btn.primary:hover{background:#1740B8;color:#fff}
+
+  @media (max-width:900px){
+    .app{grid-template-columns:1fr}
+    .rail{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+    .index{max-height:15rem}
+    .reader{padding:2rem 1.35rem 4rem}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail">
+    <div class="rail-head">
+      <p class="series">Mon - AI in the Wild</p>
+      <h1>Case archive</h1>
+      <p>One traced AI deployment every Monday.</p>
+    </div>
+    <div class="searchwrap">
+      <div class="field">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--ink-3)"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search cases" autocomplete="off">
+      </div>
+    </div>
+    <div class="tally" id="tally"></div>
+    <nav class="index" id="index" aria-label="Case index"></nav>
+    <div class="rail-foot">
+      <a href="https://www.linkedin.com/in/phoebe-fu-50168895/">LinkedIn</a>
+      <a href="https://github.com/phoebefu6">GitHub</a>
+    </div>
+  </aside>
+
+  <main class="reader" id="reader"></main>
+</div>
+
+<script src="../../assets/posts-data.js"></script>
+<script>
+(function(){
+  var A = window.ARCHIVE, posts = A.posts;
+  var index = document.getElementById('index'), reader = document.getElementById('reader');
+  var q = document.getElementById('q'), tally = document.getElementById('tally');
+
+  function esc(s){ return (s||'').replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); }
+  function paras(t){ return t.split(/\n{2,}/).map(function(p){return '<p>'+esc(p)+'</p>';}).join(''); }
+
+  function render(p){
+    reader.innerHTML =
+      '<div class="r-date">' + p.date + ' &middot; ' + esc(p.status) + '</div>' +
+      '<h2>' + esc(p.company) + '</h2>' +
+      '<p class="r-ind">' + esc(p.industry) + '</p>' +
+      '<div class="metric"><span class="lbl">Headline number</span><span class="v">' + esc(p.metric) + '</span></div>' +
+      (p.visual ? '<img class="r-card" loading="lazy" src="../../assets/cards/' + p.visual + '" alt="System card for ' + esc(p.company) + '">' : '') +
+      '<div class="prose">' + paras(p.caption.replace(/\n#\w[\s\S]*$/,'').trim()) + '</div>' +
+      '<p class="sect">First comment</p><div class="comment">' + paras(p.comment.replace(/https?:\/\/\S+/g,'').trim()) + '</div>' +
+      '<p class="sect">Primary source</p><div class="srcbox">' +
+        (p.source ? '<a href="' + p.source + '">' + esc(p.source) + '</a>' : '<span>-</span>') + '</div>' +
+      '<p class="tags">' + esc(p.hashtags.join('  ')) + '</p>' +
+      '<div class="cta">' +
+        '<a class="btn primary" href="' + A.linkedin + '">Read it on LinkedIn</a>' +
+        (p.source ? '<a class="btn" href="' + p.source + '">Open the source</a>' : '') +
+      '</div>';
+    reader.scrollTop = 0;
+    window.scrollTo({top:0,behavior:'instant'});
+  }
+
+  posts.forEach(function(p, i){
+    var b = document.createElement('button');
+    b.className = 'item'; b.type = 'button';
+    b.dataset.hay = [p.company,p.title,p.industry,p.metric,p.caption,p.comment,p.hashtags.join(' ')].join(' ').toLowerCase();
+    b.innerHTML = '<span class="d">' + p.date + '</span><span class="n">' + esc(p.company) + '</span><span class="i">' + esc(p.industry) + '</span>';
+    b.addEventListener('click', function(){
+      Array.prototype.forEach.call(index.children, function(el){ el.setAttribute('aria-current','false'); });
+      b.setAttribute('aria-current','true');
+      render(p);
+    });
+    if (i === 0) b.setAttribute('aria-current','true');
+    index.appendChild(b);
+  });
+
+  function filter(){
+    var term = q.value.trim().toLowerCase(), shown = 0;
+    Array.prototype.forEach.call(index.children, function(el){
+      var hit = !term || el.dataset.hay.indexOf(term) > -1;
+      el.hidden = !hit; if (hit) shown++;
+    });
+    tally.textContent = term ? shown + ' of ' + posts.length + ' cases' : posts.length + ' cases';
+  }
+  q.addEventListener('input', filter);
+  document.addEventListener('keydown', function(e){
+    if (e.key === '/' && document.activeElement !== q){ e.preventDefault(); q.focus(); }
+  });
+  filter();
+  render(posts[0]);
+})();
+</script>
+</body>
+</html>

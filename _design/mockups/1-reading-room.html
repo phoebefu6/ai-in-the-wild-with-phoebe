@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup 1 - Reading Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBFAF7;
+    --paper-sunk:#F3F1EA;
+    --ink:#16150F;
+    --ink-soft:#4A4740;
+    --ink-faint:#8B8579;
+    --rule:#DDD9CD;
+    --accent:#9E3B22;
+    --accent-soft:#F0E3DD;
+    --measure:34rem;
+    --step:1rem;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Newsreader",Georgia,"Times New Roman",serif;
+    font-size:1.0625rem;
+    line-height:1.62;
+    font-variant-numeric:oldstyle-nums;
+  }
+  .wrap{max-width:var(--measure);margin:0 auto;padding:0 1.5rem 6rem}
+
+  /* masthead */
+  header{padding:5rem 0 2.25rem}
+  .series{
+    font-family:"Inter",system-ui,sans-serif;
+    font-size:.6875rem;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--accent);font-weight:600;margin:0 0 1.25rem;
+  }
+  h1{
+    font-size:clamp(2.5rem,8vw,3.5rem);line-height:1.04;
+    font-weight:400;letter-spacing:-.02em;margin:0 0 1rem;
+  }
+  h1 em{font-style:italic;color:var(--accent)}
+  .standfirst{margin:0 0 1.75rem;color:var(--ink-soft);font-size:1.125rem;max-width:30rem}
+  .meta-line{
+    font-family:"Inter",system-ui,sans-serif;font-size:.8125rem;color:var(--ink-faint);
+    display:flex;gap:1.25rem;flex-wrap:wrap;align-items:center;
+  }
+  .meta-line a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:1px}
+  .meta-line a:hover,.meta-line a:focus-visible{color:var(--accent);border-color:var(--accent)}
+
+  /* search - a ruled line, not a box */
+  .search-row{
+    position:sticky;top:0;z-index:5;background:var(--paper);
+    padding:1.25rem 0 .875rem;border-bottom:1px solid var(--ink);
+    display:flex;align-items:baseline;gap:.75rem;
+  }
+  .search-row::after{
+    content:"";position:absolute;left:0;right:0;bottom:-1.5rem;height:1.5rem;
+    background:linear-gradient(var(--paper),rgba(251,250,247,0));pointer-events:none;
+  }
+  .search-row label{
+    font-family:"Inter",system-ui,sans-serif;font-size:.6875rem;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--ink-faint);flex:none;
+  }
+  #q{
+    flex:1;border:0;background:transparent;font:inherit;font-size:1.125rem;color:var(--ink);
+    padding:.15rem 0;outline:none;
+  }
+  #q::placeholder{color:var(--ink-faint);font-style:italic}
+  #q:focus-visible{box-shadow:0 2px 0 var(--accent)}
+  .count{font-family:"Inter",sans-serif;font-size:.75rem;color:var(--ink-faint);flex:none;font-variant-numeric:tabular-nums}
+
+  /* entries */
+  .entry{border-bottom:1px solid var(--rule);padding:2rem 0}
+  .entry[hidden]{display:none}
+  .entry-head{
+    display:grid;grid-template-columns:5.5rem 1fr;gap:1.25rem;align-items:baseline;
+    background:none;border:0;padding:0;text-align:left;width:100%;cursor:pointer;font:inherit;color:inherit;
+  }
+  .entry-head:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:2px}
+  .date{
+    font-family:"Inter",sans-serif;font-size:.75rem;letter-spacing:.06em;color:var(--ink-faint);
+    font-variant-numeric:tabular-nums;padding-top:.35rem;
+  }
+  .title{font-size:1.5rem;line-height:1.24;margin:0 0 .4rem;font-weight:500;letter-spacing:-.01em}
+  .entry-head:hover .title{color:var(--accent)}
+  .metric{margin:0;color:var(--ink-soft)}
+  .industry{
+    font-family:"Inter",sans-serif;font-size:.75rem;color:var(--ink-faint);
+    margin:.55rem 0 0;letter-spacing:.02em;
+  }
+  .body{
+    grid-column:2;margin:1.5rem 0 .25rem;display:none;
+  }
+  .entry.open .body{display:block}
+  .body p{margin:0 0 1.05em;white-space:pre-wrap}
+  .body .tags{font-family:"Inter",sans-serif;font-size:.75rem;color:var(--ink-faint);line-height:1.9}
+  .pull{
+    border-left:2px solid var(--accent);padding:.15rem 0 .15rem 1.1rem;margin:1.6rem 0;
+    font-style:italic;color:var(--ink-soft);
+  }
+  .card-shot{width:100%;height:auto;border:1px solid var(--rule);margin:.5rem 0 1.75rem;display:block}
+  .sub{
+    font-family:"Inter",sans-serif;font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink-faint);margin:2rem 0 .75rem;
+  }
+  .links{font-family:"Inter",sans-serif;font-size:.875rem;display:flex;gap:1.25rem;flex-wrap:wrap;margin-top:1.5rem}
+  .links a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-soft)}
+  .links a:hover,.links a:focus-visible{border-color:var(--accent)}
+  .empty{padding:4rem 0;color:var(--ink-faint);font-style:italic}
+  mark{background:var(--accent-soft);color:inherit;padding:0 .1em}
+  footer{padding:3rem 0 0;font-family:"Inter",sans-serif;font-size:.8125rem;color:var(--ink-faint)}
+  @media (max-width:640px){
+    .entry-head{grid-template-columns:1fr}
+    .date{padding-top:0}
+    .body{grid-column:1}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="series">Mon - AI in the Wild</p>
+    <h1>Nine real AI deployments, <em>with the receipts</em>.</h1>
+    <p class="standfirst">One case study every Monday. Every number traced to a primary source, or it does not go on the card.</p>
+    <div class="meta-line">
+      <span id="stat-count"></span>
+      <a href="https://www.linkedin.com/in/phoebe-fu-50168895/">Follow the series on LinkedIn</a>
+      <a href="https://github.com/phoebefu6">GitHub</a>
+    </div>
+  </header>
+
+  <div class="search-row">
+    <label for="q">Search</label>
+    <input id="q" type="search" placeholder="company, industry, metric, method" autocomplete="off">
+    <span class="count" id="count"></span>
+  </div>
+
+  <main id="list"></main>
+  <p class="empty" id="empty" hidden>Nothing matches that yet.</p>
+
+  <footer>Written by Phoebe Fu. Archive built from the same markdown the posts ship from.</footer>
+</div>
+
+<script src="../../assets/posts-data.js"></script>
+<script>
+(function(){
+  var A = window.ARCHIVE, posts = A.posts, list = document.getElementById('list');
+  var q = document.getElementById('q'), count = document.getElementById('count'), empty = document.getElementById('empty');
+
+  document.getElementById('stat-count').textContent = posts.length + ' case studies since ' + posts[posts.length-1].date.slice(0,7);
+
+  function esc(s){ return s.replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
+
+  function paragraphs(text){
+    return text.split(/\n{2,}/).map(function(p){ return '<p>' + esc(p) + '</p>'; }).join('');
+  }
+
+  posts.forEach(function(p, i){
+    var art = document.createElement('article');
+    art.className = 'entry';
+    art.dataset.hay = [p.company,p.title,p.industry,p.metric,p.caption,p.comment,p.hashtags.join(' ')].join(' ').toLowerCase();
+    art.innerHTML =
+      '<button class="entry-head" aria-expanded="false">' +
+        '<span class="date">' + p.date + '</span>' +
+        '<span><h2 class="title">' + esc(p.company) + '</h2>' +
+        '<p class="metric">' + esc(p.metric) + '</p>' +
+        '<p class="industry">' + esc(p.industry) + '</p></span>' +
+      '</button>' +
+      '<div class="body">' +
+        (p.visual ? '<img class="card-shot" loading="lazy" src="../../assets/cards/' + p.visual + '" alt="System card for ' + esc(p.company) + '">' : '') +
+        paragraphs(p.caption.replace(/\n#\w[\s\S]*$/,'').trim()) +
+        '<p class="sub">First comment</p>' +
+        '<div class="pull">' + paragraphs(p.comment.replace(/https?:\/\/\S+/g,'').trim()) + '</div>' +
+        '<div class="links">' +
+          (p.source ? '<a href="' + p.source + '">Primary source</a>' : '') +
+          '<a href="' + A.linkedin + '">Read it on LinkedIn</a>' +
+        '</div>' +
+      '</div>';
+    var btn = art.querySelector('.entry-head');
+    btn.addEventListener('click', function(){
+      var open = art.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    list.appendChild(art);
+  });
+
+  function filter(){
+    var term = q.value.trim().toLowerCase(), shown = 0;
+    Array.prototype.forEach.call(list.children, function(el){
+      var hit = !term || el.dataset.hay.indexOf(term) > -1;
+      el.hidden = !hit;
+      if (hit) shown++;
+    });
+    count.textContent = term ? shown + ' of ' + posts.length : posts.length + ' entries';
+    empty.hidden = shown !== 0;
+  }
+  q.addEventListener('input', filter);
+  document.addEventListener('keydown', function(e){
+    if (e.key === '/' && document.activeElement !== q){ e.preventDefault(); q.focus(); }
+  });
+  filter();
+})();
+</script>
+</body>
+</html>
