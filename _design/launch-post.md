@@ -1,41 +1,42 @@
 # Launch post - 2026-09-09
 
-Announces the archive. Not a Monday case-study post, so it is not in the series database.
+Announces the archive to the people already reading the series. Not a Monday case-study post, so it
+is not in the series database.
 
-**Meta:** Caption 1998 / 3000 PASS - Comment 665 / 1250 PASS - 15 hashtags - no URL in the
+**Angle:** promote the series and the weekly promise, give followers a place to find past cards, and
+open a topic-request loop - they name the subject, I do the reading. Not a patterns round-up; the
+first draft led with the patterns and buried the reader.
+
+**Meta:** Caption 1773 / 3000 PASS - Comment 665 / 1250 PASS - 15 hashtags - no URL in the
 caption (LINK PLACEMENT LAW: a body URL makes LinkedIn drop the attached image).
 **Visual:** `_design/shots/launch-visual.png` (2912x2160, ratio 1.348, bleed OK)
 
 ## Caption
 
 ```
-Nine AI systems that actually shipped. I put every one of them on a single page.
+If you have been reading the Monday cards, they finally live somewhere you can find them.
 
 📅 2026-09-09
 
-Most AI content does one of two things. Reviews this week's tool, or tells you that you are behind. Neither has ever helped anyone launch anything.
+Every Monday I take apart one AI system a real team put into production. What they built, what it cost, and the revenue, hours or error rate it actually moved. No tool of the week. No "you are already behind". Just the build, the number, and the source so you can check me.
 
-So every Monday I take apart one AI system a real team put into production. What they built, what it moved, and the source that proves it. Nine of them now sit on one page you can search.
+Nine of those cards are now on one page, free, no signup, nothing to join.
 
-Four patterns that only showed up once they were side by side:
+You can search it by company, by number, by method. Filter it by industry - legal, retail, logistics, robotics, banking, security, health. Every card downloads at full resolution, so if one helps you make a case internally, put it in your deck. Every card names its source, and where a company published no metric, the card says so instead of inventing one.
 
-1. The biggest cost win came from sending the model less, not from buying more model. adidas cut GenAI cost 91.67% by shrinking the context from 200,000 tokens to 3,000.
+It keeps growing. A new case every Monday, no skipped weeks, and the page updates the same day. Bookmark it once and you will never have to scroll back through my feed to find the one you half remember.
 
-2. The metric that decides adoption is human, not technical. Harvey's bar was "would an attorney send this with zero edits" - 86 of 100 cleared it. Model accuracy was never the number.
+Here is the part I actually want from you.
 
-3. Most teams have no floor. On a spatial reasoning benchmark, 7 of 12 open models scored below random guessing - visible only because someone bothered to score random guessing too.
+Tell me the topic you want studied. An industry you work in, a build you are weighing up, a claim you saw and did not believe. I will go and read the primary sources, trace the numbers, and bring back the digest as a card - the way I do every week, except aimed at what you asked for.
 
-4. The unglamorous infrastructure move beats the model move more often than anyone admits. Atlassian cut security data ingest cost 80% and bought 12x the retention with it.
+That is the deal. You tell me what matters in your work, I do the reading.
 
-None of that is a tool recommendation. It is four moves you can run on your own systems next quarter, each with a number attached.
+Link to the archive is in the comments.
 
-Every card names its source. Where a company published no metric, the card says so instead of inventing one.
+So: what should Monday be about? Drop the topic below and I will put it in the queue.
 
-The archive is free, searchable, filterable by industry, and every card downloads at full resolution if you want one in an internal deck. Link in the comments.
-
-What is the one AI thing your team has in production right now that actually moved a number - revenue, cost, hours, error rate? Tell me below. The good ones become cards.
-
-#AIInTheWild #AIPickMonday #ArtificialIntelligence #DataScience #MachineLearning #DigitalTransformation #MLOps #DataLeadership #AIStrategy #RealWorldAI #AIAdoption #ProductionAI #AIROI #TechLeadership #CaseStudy
+#AIInTheWild #AIPickMonday #ArtificialIntelligence #DataScience #MachineLearning #DigitalTransformation #MLOps #DataLeadership #AIStrategy #RealWorldAI #AIAdoption #ProductionAI #AIROI #TechLeadership #ContinuousLearning
 ```
 
 ## Self-first comment
